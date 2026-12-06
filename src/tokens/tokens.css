@@ -1,19 +1,114 @@
-/* Дизайн-токени DocIfy.
-   ТИМЧАСОВІ значення: кольори і шрифти замінимо після мудборду. */
+/* DocIfy design tokens.
+   Tier 1: base palette (named by colour).
+   Tier 2: semantic tokens (named by purpose); components use ONLY these.
+   Contrast checked against WCAG AA: text 4.5:1, borders and focus ring 3:1. */
+
 :root {
-  /* Базова палітра (TODO: з мудборду) */
-  --color-gray-50: #f8f9fa;
-  --color-gray-900: #1a1a1a;
 
-  /* Відступи: кратні 4 і 8 */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
+  /* ===== TIER 1: BASE PALETTE ===== */
 
-  /* Типографічна шкала (TODO: розміри з мудборду) */
-  --font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-size-body: 16px;
+  --white: #ffffff;
+
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+
+  --blue-50: #eff6ff;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+
+  --green-100: #dcfce7;
+  --green-700: #15803d;
+  --green-800: #166534;
+
+  --red-100: #fee2e2;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+
+  --amber-100: #fef3c7;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+
+
+  /* ===== TIER 2: SEMANTIC COLOURS ===== */
+
+  /* primary: the one accent colour of the interface */
+  --color-primary: var(--blue-700);
+  --color-primary-hover: var(--blue-800);
+  --color-primary-active: var(--blue-900);
+  --color-primary-tint: var(--blue-50);
+  --color-on-primary: var(--white);
+
+  /* neutral: text, backgrounds, borders */
+  --color-text: var(--gray-800);
+  --color-text-secondary: var(--gray-600);
+  --color-text-muted: var(--gray-500);
+  --color-bg: var(--gray-50);
+  --color-surface: var(--white);
+  --color-border: var(--gray-300);          /* decorative lines only */
+  --color-border-input: var(--gray-500);    /* borders of fields, 4.8:1 */
+
+  /* semantic: document statuses (always with icon + text, never colour alone) */
+  --color-success: var(--green-700);
+  --color-success-text: var(--green-800);
+  --color-success-bg: var(--green-100);
+  --color-error: var(--red-700);
+  --color-error-text: var(--red-800);
+  --color-error-bg: var(--red-100);
+  --color-warning: var(--amber-700);
+  --color-warning-text: var(--amber-800);
+  --color-warning-bg: var(--amber-100);
+
+  /* disabled controls are exempt from contrast rules */
+  --color-disabled-bg: var(--gray-100);
+  --color-disabled-text: var(--gray-400);
+
+  --color-focus-ring: var(--blue-700);
+
+
+  /* ===== SPACING (multiples of 4, in rem so it scales with text) ===== */
+
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+
+
+  /* ===== TYPOGRAPHY ===== */
+
+  --font-heading: 'IBM Plex Serif', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --text-caption: 0.875rem;  /* 14px */
+  --text-body: 1rem;         /* 16px */
+  --text-h3: 1.25rem;        /* 20px */
+  --text-h2: 1.75rem;        /* 28px */
+  --text-h1: 2.5rem;         /* 40px */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --line-height-body: 1.5;
+  --line-height-heading: 1.25;
+
+
+  /* ===== SHAPE ===== */
+
+  --radius-sm: 0.25rem;  /* 4px: inputs, buttons */
+  --radius-md: 0.5rem;   /* 8px: cards */
+  --shadow-card: 0 1px 3px rgb(31 41 55 / 0.12);
+
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --control-min-height: 2.75rem;  /* 44px, comfortable touch target */
 }
