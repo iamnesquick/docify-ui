@@ -1,0 +1,19 @@
+/* Дизайн-токени DocIfy.
+   ТИМЧАСОВІ значення: кольори і шрифти замінимо після мудборду. */
+:root {
+  /* Базова палітра (TODO: з мудборду) */
+  --color-gray-50: #f8f9fa;
+  --color-gray-900: #1a1a1a;
+
+  /* Відступи: кратні 4 і 8 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Типографічна шкала (TODO: розміри з мудборду) */
+  --font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-size-body: 16px;
+}
