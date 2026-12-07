@@ -1,0 +1,71 @@
+.upload {
+  position: relative;
+}
+
+/* the real input stays in the page for keyboard and screen readers,
+   but is visually hidden behind the styled box */
+.upload-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+/* ===== BOX ===== */
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-8) var(--space-6);
+  border: 2px dashed var(--color-border-input);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-box:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+.upload:has(.upload-input:focus-visible) .upload-box {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.upload-box-selected {
+  border-style: solid;
+  border-color: var(--color-primary);
+}
+
+.upload-box-error {
+  border-color: var(--color-error);
+}
+
+.upload:has(.upload-input:disabled) .upload-box {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-border);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+/* ===== TEXT ===== */
+.upload-title {
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.upload-hint {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+.upload-error {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-error-text);
+}
