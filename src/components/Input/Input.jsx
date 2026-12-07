@@ -47,8 +47,8 @@ function Input({
 
       {error && (
         <p className="input-message input-message-error" id={messageId}>
-          <span aria-hidden="true">! </span>
           {error}
+          <span aria-hidden="true">!</span>
         </p>
       )}
 

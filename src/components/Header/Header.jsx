@@ -27,8 +27,8 @@ function Header({ currentPage = '#/' }) {
         >
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             {menuOpen
-            ? <path d="M6 6l12 12M18 6L6 18" />
-            : <path d="M4 6h16M4 12h16M4 18h16" />}
+              ? <path d="M6 6l12 12M18 6L6 18" />
+              : <path d="M4 6h16M4 12h16M4 18h16" />}
           </svg>
         </button>
 
@@ -43,11 +43,12 @@ function Header({ currentPage = '#/' }) {
               className="header-link"
               href={link.href}
               aria-current={currentPage === link.href ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
             >
               {link.text}
             </a>
           ))}
-          <a className="header-login" href="#/login">Вхід для організацій</a>
+          <a className="header-login" href="#/login" onClick={() => setMenuOpen(false)}>Вхід для організацій</a>
         </nav>
       </div>
     </header>

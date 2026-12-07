@@ -45,8 +45,8 @@ function FileUpload({ id, label, fileName, error, disabled = false, onSelect }) 
 
       {error && (
         <p className="upload-error" id={messageId}>
-          <span aria-hidden="true">! </span>
           {error}
+          <span aria-hidden="true">!</span>
         </p>
       )}
     </div>
