@@ -23,10 +23,18 @@ function FileUpload({ id, label, fileName, error, disabled = false, onSelect }) 
     }
   }
 
+  function getExtension(name) {
+    const parts = name.split('.')
+    return parts.length > 1 ? parts[parts.length - 1].toUpperCase() : ''
+  }
+
   return (
     <div className="upload">
       <label className={boxClass} htmlFor={id}>
-        <span className="upload-title">{fileName ? fileName : label}</span>
+        <span className="upload-title">
+          {fileName ? fileName : label}
+          {fileName && <strong className="upload-ext">{getExtension(fileName)}</strong>}
+        </span>
         <span className="upload-hint">
           {fileName ? 'Натисніть, щоб вибрати інший файл' : 'PDF, PNG або JPG, до 10 МБ'}
         </span>

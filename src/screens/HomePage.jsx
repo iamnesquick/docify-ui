@@ -7,9 +7,12 @@ import Card from '../components/Card/Card'
 import './screens.css'
 
 const CODE_PATTERN = /^DOC-\d{4}-\d{4}$/
+const ALLOWED_EXTENSIONS = ['pdf', 'png', 'jpg', 'jpeg']
+const MAX_FILE_SIZE = 10 * 1024 * 1024  // 10 мб
 
 function HomePage({ currentPage = '#/' }) {
   const [fileName, setFileName] = useState('')
+  const [fileError, setFileError] = useState('')
   const [docCode, setDocCode] = useState('')
   const [formError, setFormError] = useState('')
   const [codeError, setCodeError] = useState('')
@@ -28,7 +31,21 @@ function HomePage({ currentPage = '#/' }) {
 
   /////  HANDLERS  /////
   function handleFileSelect(file) {
+    const extension = file.name.split('.').pop().toLowerCase()
+
+    if (!ALLOWED_EXTENSIONS.includes(extension)) {
+      setFileName(file.name)
+      setFileError('Формат ' + extension.toUpperCase() + ' не підтримується. Завантажте PDF, PNG або JPG')
+      return
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      setFileName(file.name)
+      setFileError('Файл завеликий. Максимум 10 МБ')
+      return
+    }
+
     setFileName(file.name)
+    setFileError('')
     setFormError('')
   }
 
@@ -40,6 +57,10 @@ function HomePage({ currentPage = '#/' }) {
 
   function handleSubmit(e) {
     e.preventDefault()
+
+    if (fileError && !docCode) {
+      return
+    }
 
     if (!fileName && !docCode) {
       setFormError('Завантажте файл документа або введіть його код')
@@ -86,6 +107,7 @@ function HomePage({ currentPage = '#/' }) {
               id="doc-file"
               label="Натисніть, щоб вибрати файл"
               fileName={fileName}
+              error={fileError}
               onSelect={handleFileSelect}
             />
 
@@ -110,7 +132,7 @@ function HomePage({ currentPage = '#/' }) {
         </div>
 
         <section className="home-section" id="how" aria-labelledby="how-title">
-          <h2 id="how-title">Як це працює</h2>
+          <h2 id="how-title">Як це працює?</h2>
           <ol className="home-steps">
             <li>
               <Card title="Організація видає документ">

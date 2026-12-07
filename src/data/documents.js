@@ -6,7 +6,7 @@ export const organizationName = 'Навчальний центр «SoftServe»'
 export const startDocuments = [
   {
     code: 'DOC-2026-0142',
-    title: 'Сертифікат про проходження курсу «Основи Excel»',
+    title: 'Сертифікат про проходження курсу «Java Basics»',
     ownerName: 'Ковальчук Ірина Петрівна',
     issueDate: '12.11.2026',
     status: 'valid',
@@ -14,7 +14,7 @@ export const startDocuments = [
   },
   {
     code: 'DOC-2026-0137',
-    title: 'Свідоцтво про підвищення кваліфікації «Цифрова грамотність»',
+    title: 'Свідоцтво про здачу атестації «Prompt Engineering»',
     ownerName: 'Мельник Олег Вікторович',
     issueDate: '03.11.2026',
     status: 'valid',
@@ -22,7 +22,7 @@ export const startDocuments = [
   },
   {
     code: 'DOC-2026-0120',
-    title: 'Сертифікат про проходження курсу «Діловодство»',
+    title: 'Сертифікат про проходження курсу «Роботизація для початківців»',
     ownerName: 'Шевченко Анна Сергіївна',
     issueDate: '21.10.2026',
     status: 'revoked',

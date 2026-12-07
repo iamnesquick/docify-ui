@@ -186,8 +186,6 @@
   stroke: none;
 }
 
-/* the result appears after the user's action, so it gets one short moment:
-   the circle settles in and the sign is drawn. No bounce, nothing loops. */
 @media (prefers-reduced-motion: no-preference) {
   .result-icon {
     animation: result-pop 400ms cubic-bezier(0.22, 1, 0.36, 1) both;

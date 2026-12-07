@@ -6,7 +6,7 @@ import './Header.css'
 
 const linkList = [
   { href: '#/', text: 'Перевірити документ' },
-  { href: '#/how', text: 'Як це працює' },
+  { href: '#/how', text: 'Як це працює?' },
 ]
 
 function Header({ currentPage = '#/' }) {
