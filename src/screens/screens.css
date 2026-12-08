@@ -28,7 +28,7 @@
 .page-lead {
   max-inline-size: 60ch;
   margin: var(--space-3) 0 0;
-  font-size: 1.125rem;
+  font-size: var(--text-h3);
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
