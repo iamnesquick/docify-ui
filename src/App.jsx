@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import HomePage from './screens/HomePage'
 import ResultPage from './screens/ResultPage'
 import LoginPage from './screens/LoginPage'
 import DashboardPage from './screens/DashboardPage'
 import IssuePage from './screens/IssuePage'
 import { organizationName, startDocuments } from './data/documents'
-import { useEffect, useRef, useState } from 'react'
 
 /////  SIMPLE HASH ROUTER  /////
 // #/  #/how  #/result/DOC-2026-0142  #/login  #/dashboard  #/issue
