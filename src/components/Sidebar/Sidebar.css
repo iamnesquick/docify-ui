@@ -96,6 +96,7 @@
 
   .sidebar-list {
     flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .sidebar-logout {
