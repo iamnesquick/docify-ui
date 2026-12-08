@@ -5,6 +5,7 @@ import LoginPage from './screens/LoginPage'
 import DashboardPage from './screens/DashboardPage'
 import IssuePage from './screens/IssuePage'
 import { organizationName, startDocuments } from './data/documents'
+import { useEffect, useRef, useState } from 'react'
 
 /////  SIMPLE HASH ROUTER  /////
 // #/  #/how  #/result/DOC-2026-0142  #/login  #/dashboard  #/issue
@@ -23,9 +24,26 @@ function getHash() {
   return window.location.hash || '#/'
 }
 
+function getPageTitle(page) {
+  if (page.startsWith('#/result/')) {
+    return 'Результат перевірки - DocIfy'
+  }
+  if (page === '#/login') {
+    return 'Вхід для організацій - DocIfy'
+  }
+  if (page === '#/dashboard') {
+    return 'Документи - DocIfy'
+  }
+  if (page === '#/issue') {
+    return 'Видати документ - DocIfy'
+  }
+  return 'Перевірка документа - DocIfy'
+}
+
 function App() {
   const [currentPage, setCurrentPage] = useState(getHash())
   const [documentList, setDocumentList] = useState(startDocuments)
+  const isFirstLoad = useRef(true)
 
   useEffect(() => {
     function handleHashChange() {
@@ -37,6 +55,24 @@ function App() {
     window.addEventListener('hashchange', handleHashChange)
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
+
+    // title of the tab and focus on the new heading after every page change
+  useEffect(() => {
+    document.title = getPageTitle(currentPage)
+
+    if (isFirstLoad.current) {
+      isFirstLoad.current = false
+      return
+    }
+    if (currentPage === '#/how') {
+      return
+    }
+    const heading = document.querySelector('h1')
+    if (heading) {
+      heading.setAttribute('tabindex', '-1')
+      heading.focus({ preventScroll: true })
+    }
+  }, [currentPage])
 
   /////  DOCUMENT ACTIONS  /////
   const nextCode = 'DOC-2026-' + String(143 + documentList.length - startDocuments.length).padStart(4, '0')

@@ -7,6 +7,7 @@ import './screens.css'
 
 function DashboardPage({ documentList, organizationName, onRevoke }) {
   const [searchText, setSearchText] = useState('')
+  const [statusMessage, setStatusMessage] = useState('')
 
   /////  SEARCH  /////
   const searchLower = searchText.trim().toLowerCase()
@@ -26,6 +27,7 @@ function DashboardPage({ documentList, organizationName, onRevoke }) {
     )
     if (confirmed) {
       onRevoke(documentItem.code)
+      setStatusMessage('Документ ' + documentItem.code + ' відкликано. Тепер перевірка покаже його як відкликаний.')
     }
   }
 
@@ -40,6 +42,8 @@ function DashboardPage({ documentList, organizationName, onRevoke }) {
             Видати документ
           </Button>
         </div>
+
+        <p className="status-message" role="status">{statusMessage}</p>  
 
         <div className="search-box">
           <Input
