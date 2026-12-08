@@ -12,7 +12,7 @@ function DocumentCard({ documentItem, onRevoke }) {
   return (
     <article className="doc-card">
       <div className="doc-card-main">
-        <h3 className="doc-card-title">{documentItem.title}</h3>
+        <h2 className="doc-card-title">{documentItem.title}</h2>
         <p className="doc-card-owner">{documentItem.ownerName}</p>
         <p className="doc-card-meta">
           Код {documentItem.code}, видано {documentItem.issueDate}

@@ -43,7 +43,7 @@ function ResultPage({ code, documentList, organizationName }) {
           </div>
 
           {documentItem && (
-            <Card title="Дані документа">
+            <Card title="Дані документа" headingLevel={2}>
               <dl className="result-details">
                 <dt>Назва</dt>
                 <dd>{documentItem.title}</dd>
@@ -68,7 +68,7 @@ function ResultPage({ code, documentList, organizationName }) {
           )}
 
           {!documentItem && (
-            <Card title="Що можна зробити">
+            <Card title="Що можна зробити" headingLevel={2}>
               <p>Переконайтеся, що код введено без помилок (наприклад, DOC-2026-0142), або завантажте сам файл документа.</p>
             </Card>
           )}
