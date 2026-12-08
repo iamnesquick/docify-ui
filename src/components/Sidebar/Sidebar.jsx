@@ -7,6 +7,7 @@ import './Sidebar.css'
 const linkList = [
   { href: '#/dashboard', text: 'Документи' },
   { href: '#/issue', text: 'Видати документ' },
+  { href: '#/', text: 'Перевірити документ' },
 ]
 
 function Sidebar({ currentPage = '#/dashboard', organizationName }) {
