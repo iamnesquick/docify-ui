@@ -42,11 +42,15 @@ function getPageTitle(page) {
 function App() {
   const [currentPage, setCurrentPage] = useState(getHash())
   const [documentList, setDocumentList] = useState(startDocuments)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
   const isFirstLoad = useRef(true)
 
   useEffect(() => {
     function handleHashChange() {
       setCurrentPage(getHash())
+      if (getHash() === '#/login') {
+        setIsLoggedIn(false)
+      }
       if (getHash() !== '#/how') {
         window.scrollTo({ top: 0, behavior: 'instant' })
       }
@@ -72,6 +76,15 @@ function App() {
       heading.focus({ preventScroll: true })
     }
   }, [currentPage])
+
+    // the cabinet is closed until the user logs in (prototype: any email works)
+  const needsLogin = !isLoggedIn && (currentPage === '#/dashboard' || currentPage === '#/issue')
+
+  useEffect(() => {
+    if (needsLogin) {
+      window.location.hash = '#/login'
+    }
+  }, [needsLogin])
 
   /////  DOCUMENT ACTIONS  /////
   const nextCode = 'DOC-2026-' + String(143 + documentList.length - startDocuments.length).padStart(4, '0')
@@ -106,8 +119,8 @@ function App() {
     return <ResultPage code={code} documentList={documentList} organizationName={organizationName} />
   }
 
-  if (currentPage === '#/login') {
-    return <LoginPage />
+  if (currentPage === '#/login' || needsLogin) {
+    return <LoginPage onLogin={() => setIsLoggedIn(true)} />
   }
 
   if (currentPage === '#/dashboard') {

@@ -4,7 +4,7 @@ import Input from '../components/Input/Input'
 import Button from '../components/Button/Button'
 import './screens.css'
 
-function LoginPage() {
+function LoginPage({ onLogin = () => {} }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [emailError, setEmailError] = useState('')
@@ -36,6 +36,7 @@ function LoginPage() {
 
     setLoading(true)
     setTimeout(() => {
+      onLogin()
       window.location.hash = '#/dashboard'
     }, 800)
   }
